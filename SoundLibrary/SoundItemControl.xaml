@@ -1,0 +1,51 @@
+﻿<UserControl
+    x:Class="SoundLibrary.SoundItemControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:SoundLibrary"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    d:DesignHeight="300"
+    d:DesignWidth="500"
+    RequestedTheme="Dark">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="CustomStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Border Style="{StaticResource FizzlenikBorderStyle}" VerticalAlignment="Center" Width="225" Height="Auto" Padding="10,0,10,0" Margin="5">
+        <RelativePanel x:Name="SoundFileItemPanel">
+            <RelativePanel x:Name="EditButtonPanel" Width="auto" RelativePanel.AlignRightWithPanel="True" RelativePanel.AlignTopWithPanel="True" RelativePanel.AlignBottomWithPanel="True">
+                <AppBarButton x:Name="EditSoundButton" RelativePanel.AlignRightWithPanel="True"  RelativePanel.AlignTopWithPanel="True" Margin="0,0,0,0" Label="Edit Sound" Icon="Clock" Grid.Column="1" Visibility="{x:Bind SourceSound.EditModeVisibility, Mode=OneWay}" IsCompact="True">
+                    <AppBarButton.Flyout>
+                        <Flyout x:Name="EditButtonFlyout" Placement="Top" FlyoutPresenterStyle="{StaticResource FizzlenikFlyoutStyle}" Closed="EditButtonFlyout_Closed" Opening="EditButtonFlyout_Opening">
+                            <RelativePanel Width="225">
+                                <TextBlock Height="Auto" x:Name="StartPositionLabel" TextAlignment="Left" Text="Start:" Style="{StaticResource TitleTextBlockStyle}" FontFamily="Global User Interface" Foreground="White" />
+                                <TextBlock Height="Auto" x:Name="StartPositionValue" RelativePanel.RightOf="StartPositionLabel" RelativePanel.AlignRightWithPanel="True" TextAlignment="Right" Text="{x:Bind TempStartSecondsString, Mode=OneWay}" Style="{StaticResource TitleTextBlockStyle}" FontFamily="Global User Interface" Foreground="White" Margin="10,0,0,0" />
+                                <Slider x:Name="StartSecondsSlider" Margin="0,0,0,0" RelativePanel.Below="StartPositionLabel" RelativePanel.AlignLeftWithPanel="True" RelativePanel.AlignRightWithPanel="True" Grid.Row="0" Orientation="Horizontal" LargeChange="1" SmallChange="0.01" StepFrequency="0.01" TickFrequency="1" Maximum="{x:Bind SoundPlayer.NaturalDuration.TimeSpan.TotalSeconds, Mode=OneWay}" Minimum="0" Value="{x:Bind TempStartSeconds, Mode=TwoWay}" FontFamily="Global User Interface" TickPlacement="None" ValueChanged="StartSecondsSlider_ValueChanged" />
+
+                                <TextBlock Height="Auto" x:Name="EndPositionLabel" RelativePanel.Below="StartSecondsSlider" TextAlignment="Left" Text="End:" Style="{StaticResource TitleTextBlockStyle}" FontFamily="Global User Interface" Foreground="White" />
+                                <TextBlock Height="Auto" x:Name="EndPositionValue" RelativePanel.Below="StartSecondsSlider" RelativePanel.RightOf="EndPositionLabel" RelativePanel.AlignRightWithPanel="True" Margin="10,0,0,0"  TextAlignment="Right" Text="{x:Bind TempEndSecondsString, Mode=OneWay}" Style="{StaticResource TitleTextBlockStyle}" FontFamily="Global User Interface" Foreground="White" />
+                                <Slider x:Name="EndSecondsSlider" Margin="0,0,0,0" RelativePanel.Below="EndPositionLabel" RelativePanel.AlignLeftWithPanel="True" RelativePanel.AlignRightWithPanel="True" Orientation="Horizontal" LargeChange="1" SmallChange="0.01" StepFrequency="0.01" TickFrequency="1" Maximum="{x:Bind SoundPlayer.NaturalDuration.TimeSpan.TotalSeconds, Mode=OneWay}" Minimum="0" Value="{x:Bind TempEndSeconds, Mode=TwoWay}" FontFamily="Global User Interface" TickPlacement="None" ValueChanged="EndSecondsSlider_ValueChanged" />
+                            </RelativePanel>
+                        </Flyout>
+                    </AppBarButton.Flyout>
+                </AppBarButton>
+                <AppBarButton x:Name="DeleteSoundButton" RelativePanel.AlignRightWithPanel="True" RelativePanel.Below="EditSoundButton" Margin="0,0,0,0" Label="Delete" Icon="Delete" Visibility="{x:Bind SourceSound.DeleteModeVisibility, Mode=OneWay}" IsCompact="True" Click="DeleteSoundButton_Click" />
+            </RelativePanel>
+            <RelativePanel x:Name="InfoPanel" RelativePanel.AlignLeftWithPanel="True" RelativePanel.LeftOf="EditButtonPanel" RelativePanel.AlignTopWithPanel="True" RelativePanel.AlignBottomWithPanel="True" Tapped="InfoPanel_Tapped" IsTapEnabled="True">
+                <TextBlock x:Name="SoundFileTitle" RelativePanel.AlignLeftWithPanel="True" RelativePanel.AlignRightWithPanel="True" RelativePanel.AlignTopWithPanel="True" TextAlignment="Left" Height="Auto" Margin="0,10,0,0" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" Text="{x:Bind SourceSound.Title, Mode=OneWay}" Style="{StaticResource TitleTextBlockStyle}" FontFamily="Global User Interface" ToolTipService.ToolTip="{x:Bind SourceSound.Title, Mode=OneWay}" />
+                <ProgressBar x:Name="PlaybackProgressBar" RelativePanel.Below="SoundFileTitle" RelativePanel.AlignLeftWithPanel="True" RelativePanel.AlignRightWithPanel="True" Height="52" Margin="0,0,0,10" Value="{x:Bind SourceSound.CurrentPlayPosition, Mode=TwoWay}" Maximum="{x:Bind SourceSound.SoundDuration, Mode=OneWay}" FontFamily="Global User Interface" />
+                <TextBlock x:Name="PlaybackProgressText" RelativePanel.AlignHorizontalCenterWith="PlaybackProgressBar" RelativePanel.AlignVerticalCenterWith="PlaybackProgressBar" Margin="0,0,0,10" Text="{x:Bind SourceSound.CurrentPlayPositionString, Mode=OneWay}"></TextBlock>
+                <MediaElement x:Name="SoundPlayer" Height="0" AutoPlay="False" Volume="1.0" MediaOpened="SoundPlayer_MediaOpened" MediaEnded="SoundPlayer_MediaEnded" MarkerReached="SoundPlayer_MarkerReached" CurrentStateChanged="SoundPlayer_CurrentStateChanged" >
+                    <MediaElement.Markers>
+                        <TimelineMarker Text="{x:Bind EndMarkerText, Mode=OneTime}" Time="{x:Bind SourceSound.EndSecondsTimeSpan, Mode=OneWay}"></TimelineMarker>
+                    </MediaElement.Markers>
+                </MediaElement>
+            </RelativePanel>
+        </RelativePanel>
+    </Border>
+</UserControl>

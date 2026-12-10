@@ -1,0 +1,167 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\GitHub\\dj-bones\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{D1B4566F-B589-4437-B216-21425A5C249B}|DJ Bones\\DJ Bones.csproj|c:\\github\\dj-bones\\dj bones\\mainpage.xaml.cs||{8B382828-6202-11D1-8870-0000F87579D2}|",
+      "RelativeMoniker": "D:0:0:{D1B4566F-B589-4437-B216-21425A5C249B}|DJ Bones\\DJ Bones.csproj|solutionrelative:dj bones\\mainpage.xaml.cs||{8B382828-6202-11D1-8870-0000F87579D2}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D1B4566F-B589-4437-B216-21425A5C249B}|DJ Bones\\DJ Bones.csproj|c:\\github\\dj-bones\\dj bones\\mainpage_speech.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D1B4566F-B589-4437-B216-21425A5C249B}|DJ Bones\\DJ Bones.csproj|solutionrelative:dj bones\\mainpage_speech.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9FAB7A18-6549-4EA1-B0F4-00EB7C4AA09F}|SoundLibrary\\SoundLibrary.csproj|c:\\github\\dj-bones\\soundlibrary\\sounditemcontrol.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9FAB7A18-6549-4EA1-B0F4-00EB7C4AA09F}|SoundLibrary\\SoundLibrary.csproj|solutionrelative:soundlibrary\\sounditemcontrol.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9FAB7A18-6549-4EA1-B0F4-00EB7C4AA09F}|SoundLibrary\\SoundLibrary.csproj|c:\\github\\dj-bones\\soundlibrary\\soundfile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9FAB7A18-6549-4EA1-B0F4-00EB7C4AA09F}|SoundLibrary\\SoundLibrary.csproj|solutionrelative:soundlibrary\\soundfile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9FAB7A18-6549-4EA1-B0F4-00EB7C4AA09F}|SoundLibrary\\SoundLibrary.csproj|c:\\github\\dj-bones\\soundlibrary\\soundsdatasource.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9FAB7A18-6549-4EA1-B0F4-00EB7C4AA09F}|SoundLibrary\\SoundLibrary.csproj|solutionrelative:soundlibrary\\soundsdatasource.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D1B4566F-B589-4437-B216-21425A5C249B}|DJ Bones\\DJ Bones.csproj|c:\\github\\dj-bones\\dj bones\\package.appxmanifest||{4D47164B-07B6-4A52-A855-728D6A2E2AA3}",
+      "RelativeMoniker": "D:0:0:{D1B4566F-B589-4437-B216-21425A5C249B}|DJ Bones\\DJ Bones.csproj|solutionrelative:dj bones\\package.appxmanifest||{4D47164B-07B6-4A52-A855-728D6A2E2AA3}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D1B4566F-B589-4437-B216-21425A5C249B}|DJ Bones\\DJ Bones.csproj|c:\\github\\dj-bones\\dj bones\\strings\\en-us\\twitterkeys.resw||{81828910-B8B3-4D2B-99A3-067027C180C1}",
+      "RelativeMoniker": "D:0:0:{D1B4566F-B589-4437-B216-21425A5C249B}|DJ Bones\\DJ Bones.csproj|solutionrelative:dj bones\\strings\\en-us\\twitterkeys.resw||{81828910-B8B3-4D2B-99A3-067027C180C1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{00000000-0000-0000-0000-000000000000}|\u003CSolution\u003E|DJ Bones||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D1B4566F-B589-4437-B216-21425A5C249B}|DJ Bones\\DJ Bones.csproj|c:\\github\\dj-bones\\dj bones\\||{B270807C-D8C6-49EB-8EBE-8E8D566637A1}|aca4ca7d-e28d-419e-929c-0df9627acd26"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "SoundItemControl.xaml.cs",
+              "DocumentMoniker": "C:\\GitHub\\dj-bones\\SoundLibrary\\SoundItemControl.xaml.cs",
+              "RelativeDocumentMoniker": "SoundLibrary\\SoundItemControl.xaml.cs",
+              "ToolTip": "C:\\GitHub\\dj-bones\\SoundLibrary\\SoundItemControl.xaml.cs",
+              "RelativeToolTip": "SoundLibrary\\SoundItemControl.xaml.cs",
+              "ViewState": "AgIAAJIAAAAAAAAAAAApwKUAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-10T23:12:24.702Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "SoundFile.cs",
+              "DocumentMoniker": "C:\\GitHub\\dj-bones\\SoundLibrary\\SoundFile.cs",
+              "RelativeDocumentMoniker": "SoundLibrary\\SoundFile.cs",
+              "ToolTip": "C:\\GitHub\\dj-bones\\SoundLibrary\\SoundFile.cs",
+              "RelativeToolTip": "SoundLibrary\\SoundFile.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAhwBwAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-10T23:11:52.699Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MainPage_Speech.cs",
+              "DocumentMoniker": "C:\\GitHub\\dj-bones\\DJ Bones\\MainPage_Speech.cs",
+              "RelativeDocumentMoniker": "DJ Bones\\MainPage_Speech.cs",
+              "ToolTip": "C:\\GitHub\\dj-bones\\DJ Bones\\MainPage_Speech.cs",
+              "RelativeToolTip": "DJ Bones\\MainPage_Speech.cs",
+              "ViewState": "AgIAAAsBAAAAAAAAAAAAACYBAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-10T23:09:29.692Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "MainPage.xaml.cs",
+              "DocumentMoniker": "C:\\GitHub\\dj-bones\\DJ Bones\\MainPage.xaml.cs",
+              "RelativeDocumentMoniker": "DJ Bones\\MainPage.xaml.cs",
+              "ToolTip": "C:\\GitHub\\dj-bones\\DJ Bones\\MainPage.xaml.cs",
+              "RelativeToolTip": "DJ Bones\\MainPage.xaml.cs",
+              "ViewState": "AgIAANcAAAAAAAAAAAAvwPAAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-10T23:09:21.252Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "SoundsDataSource.cs",
+              "DocumentMoniker": "C:\\GitHub\\dj-bones\\SoundLibrary\\SoundsDataSource.cs",
+              "RelativeDocumentMoniker": "SoundLibrary\\SoundsDataSource.cs",
+              "ToolTip": "C:\\GitHub\\dj-bones\\SoundLibrary\\SoundsDataSource.cs",
+              "RelativeToolTip": "SoundLibrary\\SoundsDataSource.cs",
+              "ViewState": "AgIAAJQAAAAAAAAAAAAtwPgAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-10T22:49:57.802Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Package.appxmanifest",
+              "DocumentMoniker": "C:\\GitHub\\dj-bones\\DJ Bones\\Package.appxmanifest",
+              "RelativeDocumentMoniker": "DJ Bones\\Package.appxmanifest",
+              "ToolTip": "C:\\GitHub\\dj-bones\\DJ Bones\\Package.appxmanifest",
+              "RelativeToolTip": "DJ Bones\\Package.appxmanifest",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001793|",
+              "WhenOpened": "2026-12-10T22:49:06.739Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "DJ Bones",
+              "DocumentMoniker": "C:\\GitHub\\dj-bones\\DJ Bones\\DJ Bones.csproj",
+              "RelativeDocumentMoniker": "DJ Bones\\DJ Bones.csproj",
+              "ToolTip": "C:\\GitHub\\dj-bones\\DJ Bones\\DJ Bones.csproj",
+              "RelativeToolTip": "DJ Bones\\DJ Bones.csproj",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-12-10T22:49:01.238Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "TwitterKeys.resw",
+              "DocumentMoniker": "C:\\GitHub\\dj-bones\\DJ Bones\\Strings\\en-US\\TwitterKeys.resw",
+              "RelativeDocumentMoniker": "DJ Bones\\Strings\\en-US\\TwitterKeys.resw",
+              "ToolTip": "C:\\GitHub\\dj-bones\\DJ Bones\\Strings\\en-US\\TwitterKeys.resw",
+              "RelativeToolTip": "DJ Bones\\Strings\\en-US\\TwitterKeys.resw",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
+              "WhenOpened": "2026-12-10T22:47:47.767Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

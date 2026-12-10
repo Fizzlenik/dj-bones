@@ -55,3 +55,4 @@ CodeCoverage/
 *.VisualState.xml
 TestResult.xml
 nunit-*.xml
+/DJ Bones/DJ Bones_TemporaryKey.pfx

@@ -1,0 +1,174 @@
+﻿<Page
+    x:Class="DJ_Bones.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:DJ_Bones"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:c="comment"
+    xmlns:soundlibrary="using:SoundLibrary"
+    mc:Ignorable="d c"
+    Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"
+    d:DesignHeight="800" d:DesignWidth="424">
+
+    <Page.Resources>
+        <CollectionViewSource
+            x:Name="groupedItemsViewSource"
+            x:Key="groupedItemsViewSource"
+            IsSourceGrouped="True"
+            ItemsPath="Items"
+            />
+
+        <DataTemplate x:Key="SoundFileItemTemplate" x:Name="SoundFileItemTemplate" x:DataType="soundlibrary:SoundFile">
+            <soundlibrary:SoundItemControl SourceSound="{x:Bind Mode=TwoWay}" NotifySoundEnded="ActiveSound_CurrentSoundEnded" />
+        </DataTemplate>
+
+        <DataTemplate x:Key="GroupHeaderTemplate" x:Name="GroupHeaderTemplate" x:DataType="soundlibrary:SoundGroup">
+            <RelativePanel Margin="2,0,0,0">
+                <TextBlock x:Name="GroupNameTextBlock" RelativePanel.AlignVerticalCenterWithPanel="True" Text="{x:Bind Title, Mode=TwoWay}" Style="{StaticResource SubheaderTextBlockStyle}" TextWrapping="NoWrap" Margin="0,0,15,15" VerticalAlignment="Center" Visibility="{x:Bind TitleVisibility, Mode=TwoWay}" />
+                <TextBox x:Name="EditedGroupNameTextBox" RelativePanel.RightOf="GroupNameTextBlock" RelativePanel.AlignVerticalCenterWithPanel="True" Text="{x:Bind ValidationTitle, Mode=TwoWay}" TextWrapping="NoWrap" Margin="0,0,15,15" VerticalAlignment="Center" Visibility="{x:Bind EditModeVisibility, Mode=TwoWay}" TextChanged="GroupNameEditTextBox_TextChanged" FontFamily="Segoe UI" FontSize="26.667" />
+
+                <AppBarButton x:Name="GroupAddSoundsToGroupButton" RelativePanel.RightOf="EditedGroupNameTextBox" RelativePanel.AlignVerticalCenterWithPanel="True" Label="Add Sounds" Icon="Add" Visibility="{x:Bind AddModeVisibility, Mode=TwoWay}" IsCompact="True" Click="AddSoundsToGroupButton_Click" />
+                <AppBarButton x:Name="GroupDeleteGroupButton" RelativePanel.RightOf="EditedGroupNameTextBox" RelativePanel.AlignVerticalCenterWithPanel="True" Label="Delete" Icon="Delete" Visibility="{x:Bind DeleteModeVisibility, Mode=TwoWay}" IsCompact="True" Click="DeleteGroupButton_Click" />
+
+                <AppBarButton x:Name="GroupEditGroupOkButton" RelativePanel.RightOf="GroupAddSoundsToGroupButton" RelativePanel.AlignVerticalCenterWithPanel="True" Label="Ok" Icon="Accept" Grid.Column="3" Visibility="{x:Bind EditModeVisibility, Mode=TwoWay}" IsCompact="True" Click="OkGroupNameChangeButton_Click" IsEnabled="{x:Bind OkayToSaveGroupName, Mode=TwoWay}" />
+                <AppBarButton x:Name="GroupEditGroupCancelButton" RelativePanel.RightOf="GroupEditGroupOkButton" RelativePanel.AlignVerticalCenterWithPanel="True" Label="Cancel" Icon="Cancel" Grid.Column="4" Visibility="{x:Bind EditModeVisibility, Mode=TwoWay}" IsCompact="True" Click="CancelGroupNameChangeButton_Click" />
+            </RelativePanel>
+        </DataTemplate>
+    </Page.Resources>
+    <Page.TopAppBar>
+        <CommandBar x:Name="topCommandBar" RelativePanel.AlignTopWithPanel="True" RelativePanel.AlignLeftWithPanel="True" RelativePanel.AlignRightWithPanel="True">
+            <CommandBar.Content>
+                <RelativePanel x:Name="deviceInfoPanel" HorizontalAlignment="Left" Height="Auto" VerticalAlignment="Top" Width="Auto">
+                    <ProgressBar x:Name="NextSoundProgressBar" RelativePanel.AlignTopWithPanel="True" RelativePanel.AlignLeftWithPanel="True" RelativePanel.AlignBottomWithPanel="True" Height="25" Width="100" Margin="10,10,10,0" FontFamily="Global User Interface" />
+                </RelativePanel>
+            </CommandBar.Content>
+            <CommandBar.PrimaryCommands>
+                <AppBarButton x:Name="ShowVideoButtonAppBar" Label="Show Video" Icon="Play" Click="ShowVideoButtonAppBar_Click" />
+                <AppBarButton x:Name="StopSoundButtonAppBar" Label="Stop!!!" Icon="Stop" Click="StopSoundsButton_Click" />
+                <AppBarSeparator />
+                <AppBarButton x:Name="DefaultNewGroupButtonAppBar" Label="New Default Group" Icon="Add" Click="DefaultNewGroupButtonAppBar_Click" />
+                <AppBarButton x:Name="NewGroupButtonAppBar" Label="New Group" Icon="Add">
+                    <AppBarButton.Flyout>
+                        <Flyout x:Name="NewGroupFlyout" Placement="Top" FlyoutPresenterStyle="{StaticResource FizzlenikFlyoutStyle}" AllowFocusOnInteraction="True">
+                            <RelativePanel>
+                                <TextBox x:Name="GroupNameTextBox" PlaceholderText="Name" RelativePanel.AlignRightWithPanel="True" RelativePanel.AlignLeftWithPanel="True" Margin="10" TextChanged="GroupNameTextBox_TextChanged" />
+                                <TextBlock x:Name="GroupNameErrorTextBlock" RelativePanel.Below="GroupNameTextBox" Margin="10" Foreground="Red" />
+
+                                <TextBox x:Name="GroupMinDistanceTextBox" RelativePanel.Below="GroupNameTextBox" PlaceholderText="Minimum Distance" Margin="10" />
+                                <TextBox x:Name="GroupMaxDistanceTextBox" RelativePanel.Below="GroupNameTextBox" RelativePanel.RightOf="GroupMinDistanceTextBox" PlaceholderText="Maximum Distance" Margin="10" TextChanged="GroupNameTextBox_TextChanged" />
+
+                                <Button x:Name="CreateGroupButton" RelativePanel.Below="GroupNameErrorTextBlock" RelativePanel.AlignHorizontalCenterWithPanel="True"  HorizontalAlignment="Center" Content="Create Group" Click="CreateGroupButton_Click" IsEnabled="False" Margin="10" />
+                            </RelativePanel>
+                        </Flyout>
+                    </AppBarButton.Flyout>
+                </AppBarButton>
+                <AppBarButton x:Name="ClearSoundsButtonAppBar" Label="Clear All" Icon="Clear" Click="ClearSoundsButton_Click" />
+                <AppBarButton x:Name="ResetDefaultSoundsButtonAppBar" Label="Reset to Default" Icon="Repair" Click="ResetDefaultSoundsButtonAppBar_Click" />
+                <AppBarToggleButton x:Name="EditDurationsToggleSwitch" Icon="Edit" Label="Edit Sound Properties" Checked="EditDurationsToggleSwitch_Checked" Unchecked="EditDurationsToggleSwitch_Unchecked" />
+                <AppBarSeparator />
+                <!--<AppBarToggleButton x:Name="TwitterModeToggleSwitch" Icon="CellPhone" IsChecked="True" Label="Twitter Mode" Checked="TwitterModeToggleSwitch_Checked" Unchecked="TwitterModeToggleSwitch_Unchecked" /> -->
+                <AppBarToggleButton x:Name="SpeechRecognitionToggleSwitch" Icon="Microphone" IsChecked="True" Label="Speech Recognition" Checked="SpeechRecognitionToggleSwitch_Checked" Unchecked="SpeechRecognitionToggleSwitch_Unchecked" IsEnabled="False" />
+                <c:comment>
+                    <AppBarButton x:Name="ConfigureTokensButtonAppBar" Label="Configure Tokens" Icon="Setting">
+                        <AppBarButton.Flyout>
+                            <Flyout x:Name="TokenFlyout" Placement="Full" FlyoutPresenterStyle="{StaticResource FizzlenikFlyoutStyle}">
+                                <RelativePanel >
+                                    <TextBlock x:Name="ConsumerKeyTextBlock" FontFamily="Segoe UI" FontSize="26.667" Margin="10,10,10,10">Consumer Key</TextBlock>
+                                    <TextBox x:Name="ConsumerKeyTextBox" Text="{x:Bind MonsterSoundsViewModel.ConsumerKey, Mode=TwoWay}" RelativePanel.RightOf="ConsumerKeyTextBlock" RelativePanel.AlignVerticalCenterWith="ConsumerKeyTextBlock" Width="200" Margin="10,10,10,10" />
+
+                                    <TextBlock x:Name="ConsumerSecretTextBlock" RelativePanel.Below="ConsumerKeyTextBlock" FontFamily="Segoe UI" FontSize="26.667" Margin="10,10,10,10">Consumer Secret</TextBlock>
+                                    <TextBox x:Name="ConsumerSecretTextBox" Text="{x:Bind MonsterSoundsViewModel.ConsumerSecret, Mode=TwoWay}" RelativePanel.RightOf="ConsumerSecretTextBlock" RelativePanel.AlignVerticalCenterWith="ConsumerSecretTextBlock" Width="200" Margin="10,10,10,10"/>
+
+                                    <TextBlock x:Name="AccessTokenTextBlock" RelativePanel.Below="ConsumerSecretTextBlock" FontFamily="Segoe UI" FontSize="26.667" Margin="10,10,10,10">Consumer Key</TextBlock>
+                                    <TextBox x:Name="AccessTokenTextBox" Text="{x:Bind MonsterSoundsViewModel.AccessToken, Mode=TwoWay}" RelativePanel.RightOf="AccessTokenTextBlock" RelativePanel.AlignVerticalCenterWith="AccessTokenTextBlock" Width="200" Margin="10,10,10,10" />
+
+                                    <TextBlock x:Name="AccessTokenSecretTextBlock" RelativePanel.Below="AccessTokenTextBlock" FontFamily="Segoe UI" FontSize="26.667" Margin="10,10,10,10">Consumer Secret</TextBlock>
+                                    <TextBox x:Name="AccessTokenSecretTextBox" Text="{x:Bind MonsterSoundsViewModel.AccessTokenSecret, Mode=TwoWay}" RelativePanel.RightOf="AccessTokenSecretTextBlock" RelativePanel.AlignVerticalCenterWith="AccessTokenSecretTextBlock" Width="200" Margin="10,10,10,10" />
+
+                                    <Button x:Name="TokenFlyoutOkButton" RelativePanel.Below="AccessTokenSecretTextBlock" RelativePanel.AlignHorizontalCenterWithPanel="True" RelativePanel.AlignBottomWithPanel="True" Width="100" FontFamily="Segoe UI" FontSize="26.667" Margin="10,10,10,10" Click="TokenFlyoutOkButton_Click">Ok</Button>
+                                </RelativePanel>
+                            </Flyout>
+                        </AppBarButton.Flyout>
+                    </AppBarButton>
+                    <AppBarButton x:Name="testTweetButton" Label="Test Tweet" Icon="Send" Click="testTweetButton_Click"></AppBarButton>
+                </c:comment>
+            </CommandBar.PrimaryCommands>
+        </CommandBar>
+    </Page.TopAppBar>
+    <RelativePanel Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+        <MediaElement x:Name="spookyVideoPlayer" RelativePanel.AlignLeftWithPanel="True" RelativePanel.AlignRightWithPanel="True" Source="ms-appx:///Assets/Video/BW_WordsOfWarning_Wall_Spotlight_H.mp4" AreTransportControlsEnabled="True" Visibility="Collapsed" AutoPlay="False" />
+        <RelativePanel x:Name="mainUIPanel" RelativePanel.Below="spookyVideoPlayer" RelativePanel.AlignBottomWithPanel="True" RelativePanel.AlignLeftWithPanel="True" RelativePanel.AlignRightWithPanel="True">
+            <RelativePanel x:Name="AudioIOPanel">
+                <RelativePanel x:Name="SpeechRecognitionPanel">
+                    <StackPanel x:Name="SpeechDetailsPanel" HorizontalAlignment="Left" VerticalAlignment="Top">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Language: " Margin="10,0,0,0" VerticalAlignment="Center"/>
+                            <ComboBox x:Name="cbLanguageSelection" SelectionChanged="cbLanguageSelection_SelectionChanged" Margin="10" Width="200"/>
+                        </StackPanel>
+                        <TextBlock x:Name="heardYouSayTextBlock" Margin="10,14.5,0,0" Text="Heard you say" TextWrapping="Wrap" Style="{StaticResource SubheaderTextBlockStyle}"/>
+                        <TextBlock x:Name="resultTextBlock" Margin="10,14.5,0,0" TextWrapping="Wrap" Style="{StaticResource BodyTextBlockStyle}"/>
+                        <TextBlock x:Name="speechStatusBlock" Margin="10,14.5,0,0" Visibility="Visible" TextWrapping="Wrap" Style="{StaticResource BodyTextBlockStyle}" />
+                    </StackPanel>
+                    <TextBlock x:Name="AudioStateTextBlock" RelativePanel.Below="SpeechDetailsPanel" Margin="10,10,10,10" TextWrapping="Wrap" Text="Initial state..." FontSize="18.667"/>
+                    <TextBlock x:Name="ErrorTextBlock" RelativePanel.RightOf="AudioStateTextBlock" RelativePanel.Below="SpeechDetailsPanel" Margin="10,10,10,10" TextWrapping="Wrap" Text="No Errors" FontSize="18.667"/>
+                </RelativePanel>
+                <RelativePanel x:Name="MidiPanel" RelativePanel.RightOf="SpeechRecognitionPanel" Width="500">
+                    <RelativePanel x:Name="midiDevicesPanel" RelativePanel.AlignTopWithPanel="True" RelativePanel.AlignLeftWithPanel="True" RelativePanel.AlignRightWithPanel="True" Margin="10">
+                        <Button x:Name="scanForDevicesButton" Margin="10" Click="scanForDevicesButton_Click">Scan for devices</Button>
+                        <TextBlock x:Name="midiInDevicesLabel" RelativePanel.Below="scanForDevicesButton" Margin="10">Midi In Devices</TextBlock>
+                        <ListBox x:Name="midiInPortListBox" RelativePanel.Below="scanForDevicesButton" RelativePanel.RightOf="midiInDevicesLabel" Margin="10" SelectionChanged="midiInPortListBox_SelectionChanged"/>
+                        <TextBlock x:Name="midiOutDevicesLabel" RelativePanel.AlignLeftWithPanel="True" RelativePanel.Below="midiInPortListBox" Margin="10">Midi Out Devices</TextBlock>
+                        <ListBox x:Name="midiOutPortListBox" RelativePanel.RightOf="midiOutDevicesLabel" RelativePanel.Below="midiInPortListBox" Margin="10" SelectionChanged="midiOutPortListBox_SelectionChanged"/>
+                        <TextBlock x:Name="channelTextBlock" Margin="10" RelativePanel.Below="midiOutPortListBox">Channel</TextBlock>
+                        <TextBox x:Name="channelTextBox" RelativePanel.Below="midiOutPortListBox" RelativePanel.RightOf="channelTextBlock" Margin="10" Text="0" />
+                    </RelativePanel>
+                    <RelativePanel x:Name="startStopPanel" RelativePanel.Below="midiDevicesPanel" Margin="10">
+                        <Button x:Name="startMidiDeviceButton" Margin="10" Click="startMidiDeviceButton_Click">Start</Button>
+                        <Button x:Name="stopMidiDeviceButton" RelativePanel.RightOf="startMidiDeviceButton" Margin="10" Click="stopMidiDeviceButton_Click">Stop</Button>
+                    </RelativePanel>
+                </RelativePanel>
+                <RelativePanel x:Name="speechSynthesisPanel" RelativePanel.RightOf="MidiPanel" Margin="10">
+                    <TextBlock x:Name="speechSynthesisLabel" FontSize="24" Margin="0,10,0,20">Speech Synthesis</TextBlock>
+                    <TextBlock x:Name="textToSpeakLabel" RelativePanel.Below="speechSynthesisLabel">Text to speak</TextBlock>
+                    <TextBox x:Name="textToSpeakTextBox" Text="{x:Bind TextToSpeak, Mode=TwoWay}" Margin="10" RelativePanel.RightOf="textToSpeakLabel" RelativePanel.Below="speechSynthesisLabel" RelativePanel.AlignVerticalCenterWith="textToSpeakLabel" Width="500"></TextBox>
+                    <Button x:Name="speakTextButton" Margin="0,10,0,0" RelativePanel.Below="textToSpeakTextBox" Click="speakTextButton_Click">Speak Text</Button>
+                </RelativePanel>
+            </RelativePanel>
+            <GridView
+                        x:Name="itemGridView"
+                        AutomationProperties.AutomationId="ItemGridView"
+                        AutomationProperties.Name="Grouped Items"
+                        Padding="10,0,10,10"
+                        ItemsSource="{Binding Source={StaticResource groupedItemsViewSource}}"
+                        ItemTemplate="{StaticResource SoundFileItemTemplate}"
+                        SelectionMode="None"
+                        IsSwipeEnabled="False"
+                        IsItemClickEnabled="False"
+                        RelativePanel.AlignLeftWithPanel="True"
+                        RelativePanel.AlignBottomWithPanel="True"
+                        RelativePanel.Below="AudioIOPanel"
+                        ScrollViewer.HorizontalScrollMode="Auto"
+                        ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                        ScrollViewer.VerticalScrollMode="Disabled"
+                        Width="Auto"
+                        >
+                <GridView.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <ItemsWrapGrid GroupPadding="0,0,0,0" Orientation="Vertical" />
+                    </ItemsPanelTemplate>
+                </GridView.ItemsPanel>
+                <GridView.GroupStyle>
+                    <GroupStyle HeaderTemplate="{StaticResource GroupHeaderTemplate}" />
+                </GridView.GroupStyle>
+                <GridView.Background>
+                    <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                        <GradientStop Color="Transparent" Offset="0.0" />
+                        <!--<GradientStop Color="sc#1.0,0.05,0.05,0.05" Offset="1.0" />-->
+                        <GradientStop Color="sc#1.0,0.05,0.05,0.05" Offset="1.0" />
+                    </LinearGradientBrush>
+                </GridView.Background>
+            </GridView>
+        </RelativePanel>
+    </RelativePanel>
+</Page>
